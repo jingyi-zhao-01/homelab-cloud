@@ -38,6 +38,24 @@ The daemon needs:
 - privileged container access with `hostPID: true`
 - a host root mount at `/host`
 
+## Privilege and safety model
+
+This daemon is intentionally privileged because node-level cleanup and
+Tailscale/k3s self-healing require host namespace access. The privileged path
+is bounded by a few operating rules:
+
+- host cleanup only runs after disk usage crosses `DISK_USAGE_TRIGGER_PERCENT`
+- repeated cleanup and self-heal attempts are rate-limited by cooldown settings
+- namespace deletion is opt-in through `DELETE_EMPTY_NAMESPACES`
+- protected namespaces are controlled by `EMPTY_NAMESPACE_PROTECTED_NAMESPACES`
+- terminated pod deletion is limited to pods scheduled on the same node
+- the host cleanup script is explicit and configurable through `HOST_CLEANUP_COMMAND`
+
+For public review, treat this as a cluster utility with a large blast radius.
+Keep it deployed only in trusted clusters, keep the protected namespace list
+conservative, and review `HOST_CLEANUP_COMMAND` before enabling new cleanup
+behavior.
+
 ## Important env vars
 
 - `NODE_NAME`
