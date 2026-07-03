@@ -38,9 +38,9 @@ Perf runs execute the ordered cadence declared by `application/flashsale/release
 For the current interpretation limits and correctness caveats of the flashsales perf harness, use [Flashsales harness engineering](../application/flashsale/docs/flashsales-harness-engineering.md) as the source of truth.
 
 ```bash
-make concurrency-baseline KUBECONFIG_PATH=secrets/.kube-config
-make concurrency-smoke KUBECONFIG_PATH=secrets/.kube-config
-make concurrency-hotspot-100tps KUBECONFIG_PATH=secrets/.kube-config
+make concurrency-baseline KUBECONFIG_PATH=$HOME/.kube/config
+make concurrency-smoke KUBECONFIG_PATH=$HOME/.kube/config
+make concurrency-hotspot-100tps KUBECONFIG_PATH=$HOME/.kube/config
 gh workflow run flashsales-loadtest-manual.yml
 ```
 
