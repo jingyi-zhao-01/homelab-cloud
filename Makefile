@@ -7,7 +7,7 @@ CHART_PATH ?= charts/flashsales
 IMAGE_TAG ?= latest
 CONTAINER_CLI ?= docker
 SSH_USER ?= root
-SSH_HOST ?= 76.13.108.14
+SSH_HOST ?=
 SSH_PORT ?= 22
 REMOTE_K3S_CMD ?= k3s ctr images import -
 SSH ?= ssh -p $(SSH_PORT) $(SSH_USER)@$(SSH_HOST)
@@ -111,6 +111,7 @@ restart-apps:
 fix-images: build-images import-images restart-apps status
 
 import-images-remote:
+>test -n "$(SSH_HOST)" || (echo "SSH_HOST is required for remote image import" && exit 1)
 >$(CONTAINER_CLI) save flashsales/user-service:$(IMAGE_TAG) | $(SSH) "$(REMOTE_K3S_CMD)"
 >$(CONTAINER_CLI) save flashsales/product-service:$(IMAGE_TAG) | $(SSH) "$(REMOTE_K3S_CMD)"
 >$(CONTAINER_CLI) save flashsales/order-service:$(IMAGE_TAG) | $(SSH) "$(REMOTE_K3S_CMD)"
