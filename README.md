@@ -35,6 +35,8 @@ This repository is the shared runtime layer behind those experiments. App repos 
 
 This diagram is intentionally control-plane-first: it shows `homelab-cloud` as the orchestration layer that owns deploy execution, runtime resource allocation, and perf-test environment provisioning. The source lives in [docs/infra-overview.d2](docs/infra-overview.d2).
 
+## What It Proves
+
 The repo is intentionally a personal lab, but the interesting part is that new services no longer start from a blank page. A workload can be onboarded by adding a chart, a Terraform entrypoint, secret mappings, deploy workflow, and observability surface, then reusing the same cluster and operator conventions.
 
 | Capability | How it shows up in this repo |
@@ -56,13 +58,13 @@ The repo is intentionally a personal lab, but the interesting part is that new s
 - External Secrets turns SSM parameters into namespace-local Kubernetes secrets, keeping chart values and runtime secrets separate.
 - The public ingress surface is intentionally narrow, while the control plane and workers stay reachable through the private tailnet.
 
-## Budget Control $$
+## Budget Control
 
 <img width="1536" height="1024" alt="homelab-cloud budget control overview" src="https://github.com/user-attachments/assets/468fdd5f-f358-4679-bf39-9f2c672d53c8" />
 
 - One always-on control node stays small and stable because it is the cluster brain.
-- AWS Spot workers are treated as disposable capacity for day-to-day experiments, load tests, and stateless workers (-$$$$$$$)
-- GitHub-hosted runners can be used for CI/CD after joining Tailscale, which avoids maintaining a dedicated public runner just to reach the private cluster.(-$$ when platform orchestration is not mature, will migrate to private github runner)
+- AWS Spot workers are treated as disposable capacity for day-to-day experiments, load tests, and stateless workers.
+- GitHub-hosted runners can be used for CI/CD after joining Tailscale, which avoids maintaining a dedicated public runner just to reach the private cluster.
 - Managed pay-as-you-go services such as Neon, Upstash, Aiven Kafka, AWS SSM, and Grafana keep durable state outside nodes that can disappear.
 
 ## Operating Model
@@ -156,7 +158,7 @@ If you only need one place to orient yourself, start with [Repository overview](
 make deploy KUBECONFIG_PATH=$HOME/.kube/config
 make status KUBECONFIG_PATH=$HOME/.kube/config
 make e2e KUBECONFIG_PATH=$HOME/.kube/config
-make concurrency-baseline KUBECONFIG_PATH=secrets/.kube-config
+make concurrency-baseline KUBECONFIG_PATH=$HOME/.kube/config
 make k3s-spot-plan
 ```
 
@@ -178,7 +180,6 @@ These commands are operator entrypoints into the same control plane:
 ├── charts/                 # Helm release definitions for platform-managed workloads
 ├── application/            # App submodules plus workload-owned quality contracts
 ├── wiki/                   # Root entrypoint to mirrored wiki content
-├── secrets/                # Local and shared secret material
 ├── terraform/              # Resource allocation for Neon, SSM, networking, and spot-backed capacity
 ├── docs/                   # Platform docs and control-plane diagrams
 └── Makefile                # Operator-facing deploy and diagnostics commands
