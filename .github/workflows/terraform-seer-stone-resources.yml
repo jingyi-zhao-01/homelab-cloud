@@ -1,0 +1,118 @@
+name: Terraform Seer Stone Resources
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Terraform action to run"
+        required: true
+        default: apply
+        type: choice
+        options:
+          - plan
+          - apply
+          - destroy
+
+  push:
+    branches:
+      - main
+    paths:
+      - "terraform/seer-stone/**"
+      - ".github/workflows/terraform-seer-stone-resources.yml"
+
+concurrency:
+  group: seer-stone-resources
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform ${{ github.event_name == 'push' && 'apply' || inputs.action }}
+    runs-on: ubuntu-latest
+    env:
+      TF_VAR_aws_region: ${{ vars.AWS_REGION }}
+      TF_VAR_ssm_path_prefix: ${{ vars.SEER_STONE_SSM_PATH_PREFIX || 'seer-stone' }}
+      TF_VAR_upstash_redis_database_name: ${{ vars.SEER_STONE_UPSTASH_REDIS_DATABASE_NAME || 'seer-stone' }}
+      TF_VAR_upstash_redis_region: ${{ vars.SEER_STONE_UPSTASH_REDIS_REGION || 'global' }}
+      TF_VAR_upstash_redis_primary_region: ${{ vars.SEER_STONE_UPSTASH_PRIMARY_REGION || 'us-west-1' }}
+      TF_VAR_upstash_redis_budget: ${{ vars.SEER_STONE_UPSTASH_REDIS_BUDGET || '20' }}
+      TF_VAR_upstash_email_parameter_name: ${{ vars.SEER_STONE_UPSTASH_EMAIL_PARAMETER_NAME || '/upstash/email' }}
+      TF_VAR_upstash_api_key_parameter_name: ${{ vars.SEER_STONE_UPSTASH_API_KEY_PARAMETER_NAME || '/upstash/api_key' }}
+      TF_VAR_upstash_email: ${{ secrets.SEER_STONE_UPSTASH_EMAIL || '' }}
+      TF_VAR_upstash_api_key: ${{ secrets.SEER_STONE_UPSTASH_API_KEY || '' }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ${{ fromJson(toJson(vars)).AWS_REGION }}
+      TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+    defaults:
+      run:
+        working-directory: terraform/seer-stone
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate required configuration
+        run: |
+          set -euo pipefail
+
+          if [ -z "${TF_STATE_BUCKET:-}" ]; then
+            echo "TF_STATE_BUCKET secret is missing"
+            exit 1
+          fi
+          if [ -z "${AWS_REGION:-}" ]; then
+            echo "AWS_REGION variable is missing"
+            exit 1
+          fi
+          if [ -z "${TF_VAR_aws_region:-}" ]; then
+            echo "AWS_REGION variable for Terraform backend is missing"
+            exit 1
+          fi
+
+          if [ -z "${TF_VAR_upstash_email:-}" ]; then
+            aws ssm get-parameter \
+              --name "${TF_VAR_upstash_email_parameter_name:-/upstash/email}" \
+              --with-decryption >/dev/null
+          fi
+
+          if [ -z "${TF_VAR_upstash_api_key:-}" ]; then
+            aws ssm get-parameter \
+              --name "${TF_VAR_upstash_api_key_parameter_name:-/upstash/api_key}" \
+              --with-decryption >/dev/null
+          fi
+
+      - name: Terraform shared flow
+        uses: ./.github/actions/terraform-run
+        with:
+          working_directory: terraform/seer-stone
+          backend_bucket: ${{ env.TF_STATE_BUCKET }}
+          backend_key: seer-stone/resources/terraform.tfstate
+          aws_region: ${{ env.AWS_REGION }}
+          action: ${{ github.event_name == 'push' && 'apply' || inputs.action }}
+
+  notify-discord:
+    name: Notify Discord
+    needs:
+      - terraform
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        continue-on-error: true
+
+      - name: Send Discord notification
+        continue-on-error: true
+        uses: ./.github/actions/notify-discord
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        with:
+          aws_region: ${{ vars.AWS_REGION }}
+          discord_webhook_ssm_name: ${{ vars.DISCORD_WEBHOOK_SSM_NAME || '/codex/discord-webhook' }}
+          workflow_name: Terraform Seer Stone Resources
+          needs_json: ${{ toJson(needs) }}

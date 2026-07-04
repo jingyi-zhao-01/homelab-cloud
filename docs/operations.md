@@ -14,6 +14,7 @@ This page collects the operational commands and workflow details that used to be
 | `terraform-flashsale-resources.yml` | Manual or push to `terraform/flashsale/**` | Flashsales namespace resources: Neon, Upstash, Grafana, and SSM |
 | `terraform-leetcode-intelligence-resources.yml` | Manual or push to `terraform/leetcode-intelligence/**` | LeetCode intelligence namespace resources |
 | `terraform-strategy-tester-resources.yml` | Manual or push to `terraform/strategy-tester/**` | Strategy tester namespace resources |
+| `terraform-seer-stone-resources.yml` | Manual or push to `terraform/seer-stone/**` | Seer Stone namespace resources (Upstash Redis + SSM runtime secrets) |
 | `terraform-k3s-spot-network.yml` | Manual | Low-cost VPC and public subnets for the spot worker |
 | `terraform-k3s-spot-node.yml` | Manual | One self-healing AWS spot k3s worker |
 

@@ -7,7 +7,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
-    "test": "npm run build && node --test dist/__test__/*.test.js"
+    "test": "rm -rf dist && npm run build && node --test dist/__test__/"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

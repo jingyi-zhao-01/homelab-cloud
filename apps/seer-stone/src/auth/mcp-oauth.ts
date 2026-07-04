@@ -1,31 +1,38 @@
-import { mcpAuthRouter } from "@modelcontextprotocol/sdk/server/auth/router.js";
 import { requireBearerAuth } from "@modelcontextprotocol/sdk/server/auth/middleware/bearerAuth.js";
+import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
+import { createHash, timingSafeEqual } from "node:crypto";
 
-import type { InMemoryOAuthProvider } from "./in-memory-oauth-provider.js";
-
-type McpOAuthRouterOptions = {
-  issuerUrl: URL;
-  resourceServerUrl: URL;
-  resourceName: string;
-  scopesSupported?: string[];
+type BearerVerifierOptions = {
+  token: string;
 };
 
-export function createMcpOAuthMiddleware(provider: InMemoryOAuthProvider) {
-  return requireBearerAuth({
-    verifier: provider,
-    requiredScopes: []
-  });
+function safeEquals(expected: string, actual: string): boolean {
+  const expectedDigest = createHash("sha256").update(expected).digest();
+  const actualDigest = createHash("sha256").update(actual).digest();
+
+  return timingSafeEqual(expectedDigest, actualDigest);
 }
 
-export function createMcpOAuthRouter(
-  provider: InMemoryOAuthProvider,
-  options: McpOAuthRouterOptions
-) {
-  return mcpAuthRouter({
-    provider,
-    issuerUrl: options.issuerUrl,
-    resourceServerUrl: options.resourceServerUrl,
-    scopesSupported: options.scopesSupported ?? ["mcp:tools"],
-    resourceName: options.resourceName
+export function createMcpBearerVerifier({ token }: BearerVerifierOptions) {
+  return {
+    async verifyAccessToken(bearerToken: string): Promise<AuthInfo> {
+      if (!safeEquals(token, bearerToken)) {
+        throw new Error("Invalid bearer token");
+      }
+
+      return {
+        token: bearerToken,
+        clientId: "seer-stone-static",
+        scopes: ["mcp:tools"],
+        expiresAt: Math.floor((Date.now() + 30 * 24 * 60 * 60 * 1000) / 1000)
+      };
+    }
+  };
+}
+
+export function createMcpOAuthMiddleware(token: string) {
+  return requireBearerAuth({
+    verifier: createMcpBearerVerifier({ token }),
+    requiredScopes: []
   });
 }

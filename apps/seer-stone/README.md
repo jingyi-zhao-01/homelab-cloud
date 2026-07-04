@@ -9,7 +9,7 @@ This app is the public MCP entrypoint for the homelab setup.
 Today it serves three roles:
 
 - exposes a Streamable HTTP MCP endpoint at `/mcp`
-- handles OAuth for ChatGPT-compatible remote MCP access
+- validates a stable bearer token for ChatGPT-compatible remote MCP access
 - aggregates local tools plus proxied upstream MCP tools
 
 Current tool sources:
@@ -46,9 +46,10 @@ Relevant code:
 
 Main environment variables:
 
-- `PUBLIC_BASE_URL`: public HTTPS base URL for OAuth and MCP metadata
+- `PUBLIC_BASE_URL`: public HTTPS base URL for MCP endpoint and logs
 - `HOST`: bind host, usually `0.0.0.0`
 - `PORT`: app port, usually `8080`
+- `SEER_STONE_BEARER_TOKEN`: stable bearer token (from AWS SSM, injected as env) used by MCP auth middleware
 - `ARCH_MCP_ENABLED`: defaults to enabled; set to `false` to disable the bridge
 - `ARCH_MCP_COMMAND`: child-process command for upstream arch-mcp
 - `ZHIHU_API_KEY`: enables Zhihu tools when set

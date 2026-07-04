@@ -1,0 +1,22 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit it.
+
+aws_region                   = "us-west-1"
+ssm_path_prefix              = "seer-stone"
+
+# Optional direct overrides. If left empty, Terraform reads provider bootstrap
+# credentials from AWS SSM:
+#   /upstash/email
+#   /upstash/api_key
+# upstash_email                = "you@example.com"
+# upstash_api_key              = "YOUR_UPSTASH_API_KEY"
+
+upstash_redis_region         = "global"
+upstash_redis_primary_region = "us-west-1"
+upstash_redis_budget         = 20
+upstash_redis_database_name  = "seer-stone"
+
+# Optional for strict cost control
+# upstash_redis_auto_scale     = false
+# upstash_redis_eviction       = false
+# upstash_redis_tls            = true

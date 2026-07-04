@@ -5,3 +5,31 @@ TUNNEL_TOKEN:
 ZHIHU_API_KEY:
   path: /seer-stone/zhihu/API_KEY
   optional: false
+
+SEER_STONE_BEARER_TOKEN:
+  path: /seer-stone/auth/BEARER_TOKEN
+  optional: false
+
+REDIS_URL:
+  path: /seer-stone/REDIS_URL
+  optional: false
+
+UPSTASH_REDIS_ENDPOINT:
+  path: /seer-stone/UPSTASH_REDIS_ENDPOINT
+  optional: false
+
+UPSTASH_REDIS_PORT:
+  path: /seer-stone/UPSTASH_REDIS_PORT
+  optional: false
+
+UPSTASH_REDIS_PASSWORD:
+  path: /seer-stone/UPSTASH_REDIS_PASSWORD
+  optional: false
+
+UPSTASH_REDIS_REST_TOKEN:
+  path: /seer-stone/UPSTASH_REDIS_REST_TOKEN
+  optional: false
+
+UPSTASH_REDIS_READ_ONLY_REST_TOKEN:
+  path: /seer-stone/UPSTASH_REDIS_READ_ONLY_REST_TOKEN
+  optional: false
