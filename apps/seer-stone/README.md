@@ -1,4 +1,4 @@
-# chatgpt-mcp-hello
+# seer-stone
 
 Remote MCP server exposed through Cloudflare Tunnel for ChatGPT.
 
@@ -22,7 +22,7 @@ Current tool sources:
 
 `arch-mcp` is not reimplemented here.
 
-Instead, `chatgpt-mcp-hello` starts the upstream Python MCP server as a child
+Instead, `seer-stone` starts the upstream Python MCP server as a child
 process over `stdio`, then re-exposes its tools through this app's public HTTP
 MCP server.
 
@@ -101,7 +101,7 @@ ARCH_MCP_COMMAND=/path/to/arch-ops-server PUBLIC_BASE_URL=http://localhost:8080 
 
 Kubernetes and tunnel wiring live under:
 
-- [../../charts/chatgpt-mcp-hello](../../charts/chatgpt-mcp-hello)
+- [../../charts/seer-stone](../../charts/seer-stone)
 
 The current chart enables the Arch bridge by default in
-[../../charts/chatgpt-mcp-hello/values.yaml](../../charts/chatgpt-mcp-hello/values.yaml).
+[../../charts/seer-stone/values.yaml](../../charts/seer-stone/values.yaml).

@@ -10,7 +10,7 @@ import {
   inferQueryFromUrl,
   isZhihuHost,
   parseSharedUrl
-} from "./zhihu.js";
+} from "../zhihu.js";
 
 test("buildZhihuUrl encodes query params", () => {
   const url = buildZhihuUrl("/api/v1/content/global_search", {

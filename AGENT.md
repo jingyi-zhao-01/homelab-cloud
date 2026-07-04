@@ -50,7 +50,7 @@ Keep root guidance short. Push workload-specific business rules down into worklo
 For recruiter, resume, or interview-story tasks:
 
 * Use the Obsidian story bank under [story-banks](/home/jingyi/jingyi-vault/story-banks) as the story-bank source of truth.
-* Do not store story-bank content inside `apps/chatgpt-mcp-hello` unless the user explicitly asks for a checked-in snapshot.
+* Do not store story-bank content inside `apps/seer-stone` unless the user explicitly asks for a checked-in snapshot.
 * Do not go back to Google Drive for `walmart-story` unless the user explicitly asks to compare against the old source.
 * Treat Google Drive `Resumes/` as the home for master resume docs and sendable artifacts, not as the story-bank source of truth.
 

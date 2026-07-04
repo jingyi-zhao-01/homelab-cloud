@@ -1,5 +1,5 @@
 {
-  "name": "chatgpt-mcp-hello",
+  "name": "seer-stone",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
-    "test": "npm run build && node --test dist/*.test.js dist/auth/*.test.js"
+    "test": "npm run build && node --test dist/__test__/*.test.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

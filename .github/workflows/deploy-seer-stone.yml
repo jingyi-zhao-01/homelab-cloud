@@ -1,18 +1,18 @@
-name: Deploy ChatGPT MCP Hello
+name: Deploy Seer Stone
 
 on:
   push:
     branches:
       - main
     paths:
-      - 'apps/chatgpt-mcp-hello/**'
-      - 'charts/chatgpt-mcp-hello/**'
+      - 'apps/seer-stone/**'
+      - 'charts/seer-stone/**'
       - '.github/actions/setup-private-k3s-access/**'
-      - '.github/workflows/deploy-chatgpt-mcp-hello.yml'
+      - '.github/workflows/deploy-seer-stone.yml'
   workflow_dispatch:
 
 concurrency:
-  group: deploy-chatgpt-mcp-hello-${{ github.ref }}
+  group: deploy-seer-stone-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -20,8 +20,8 @@ permissions:
   packages: write
 
 env:
-  NAMESPACE: chatgpt-mcp
-  IMAGE_REPOSITORY: ghcr.io/${{ github.repository_owner }}/chatgpt-mcp-hello
+  NAMESPACE: seer-stone
+  IMAGE_REPOSITORY: ghcr.io/${{ github.repository_owner }}/seer-stone
   IMAGE_TAG: ${{ github.sha }}
   TS_CI_TAGS: ${{ vars.TS_CI_TAGS }}
   TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
@@ -29,7 +29,7 @@ env:
 
 jobs:
   deploy:
-    name: Build and deploy ChatGPT MCP hello
+    name: Build and deploy Seer Stone
     runs-on: ubuntu-latest
 
     steps:
@@ -54,7 +54,7 @@ jobs:
           docker build \
             -t "$IMAGE_REPOSITORY:latest" \
             -t "$IMAGE_REPOSITORY:$IMAGE_TAG" \
-            apps/chatgpt-mcp-hello
+            apps/seer-stone
           docker push "$IMAGE_REPOSITORY:latest"
           docker push "$IMAGE_REPOSITORY:$IMAGE_TAG"
 
@@ -78,9 +78,9 @@ jobs:
 
       - name: Deploy via Helm
         run: |
-          helm upgrade --install chatgpt-mcp-hello \
+          helm upgrade --install seer-stone \
             --dependency-update \
-            charts/chatgpt-mcp-hello/ \
+            charts/seer-stone/ \
             -n "$NAMESPACE" \
             --create-namespace \
             --set namespaceOverride="$NAMESPACE" \
@@ -89,8 +89,8 @@ jobs:
 
       - name: Wait for deployments
         run: |
-          kubectl -n "$NAMESPACE" rollout status deploy/chatgpt-mcp-hello --timeout=300s
-          kubectl -n "$NAMESPACE" rollout status deploy/chatgpt-mcp-hello-tunnel --timeout=300s
+          kubectl -n "$NAMESPACE" rollout status deploy/seer-stone --timeout=300s
+          kubectl -n "$NAMESPACE" rollout status deploy/seer-stone-tunnel --timeout=300s
 
       - name: Show deployment status
         run: kubectl -n "$NAMESPACE" get all
@@ -100,5 +100,5 @@ jobs:
         run: |
           kubectl -n "$NAMESPACE" get pods -o wide || true
           kubectl -n "$NAMESPACE" get events --sort-by=.lastTimestamp | tail -n 50 || true
-          kubectl -n "$NAMESPACE" logs deploy/chatgpt-mcp-hello --tail=200 || true
-          kubectl -n "$NAMESPACE" logs deploy/chatgpt-mcp-hello-tunnel --tail=200 || true
+          kubectl -n "$NAMESPACE" logs deploy/seer-stone --tail=200 || true
+          kubectl -n "$NAMESPACE" logs deploy/seer-stone-tunnel --tail=200 || true

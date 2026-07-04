@@ -129,7 +129,7 @@ export class ArchMcpBridge {
 
     const client = new Client(
       {
-        name: "chatgpt-mcp-hello-arch-bridge",
+        name: "seer-stone-arch-bridge",
         version: "0.1.0"
       },
       {

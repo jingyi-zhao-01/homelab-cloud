@@ -51,14 +51,14 @@ The runtime path is:
 6. ChatGPT calls the public `/mcp` endpoint with that bearer token
 7. Cloudflare edge receives the HTTPS request
 8. Cloudflare Tunnel forwards the request to `cloudflared` in the cluster
-9. `cloudflared` forwards to the in-cluster `chatgpt-mcp-hello` service
+9. `cloudflared` forwards to the in-cluster `seer-stone` service
 10. the Node app validates the bearer token and hands the request to the MCP
     transport
 11. the MCP server exposes and executes the `hello_world` tool
 
 The public request path is:
 
-`ChatGPT -> Cloudflare DNS/edge -> Cloudflare Tunnel -> cloudflared pod -> Kubernetes Service -> chatgpt-mcp-hello pod`
+`ChatGPT -> Cloudflare DNS/edge -> Cloudflare Tunnel -> cloudflared pod -> Kubernetes Service -> seer-stone pod`
 
 ## Cluster And Cloudflare Interaction
 
@@ -66,7 +66,7 @@ The public request path is:
 
 Kubernetes runs two workloads:
 
-- the `chatgpt-mcp-hello` application pod
+- the `seer-stone` application pod
 - the `cloudflared` tunnel pod
 
 Kubernetes also provides:
@@ -95,7 +95,7 @@ or ingress-controller policy for this experiment.
 AWS SSM Parameter Store is the source of truth for the tunnel token. External
 Secrets syncs it into Kubernetes. The chart-level mapping lives in:
 
-- `charts/chatgpt-mcp-hello/ssm-parameter-keys.yaml`
+- `charts/seer-stone/ssm-parameter-keys.yaml`
 
 For this minimal OAuth version, no separate MCP bearer secret is required.
 
@@ -227,11 +227,11 @@ If those assumptions change, the next likely upgrades are:
 
 ## Related Files
 
-- `apps/chatgpt-mcp-hello/src/index.ts`
-- `apps/chatgpt-mcp-hello/package.json`
-- `charts/chatgpt-mcp-hello/values.yaml`
-- `charts/chatgpt-mcp-hello/templates/deployment.yaml`
-- `charts/chatgpt-mcp-hello/templates/tunnel-deployment.yaml`
-- `charts/chatgpt-mcp-hello/templates/service.yaml`
-- `charts/chatgpt-mcp-hello/ssm-parameter-keys.yaml`
-- `.github/workflows/deploy-chatgpt-mcp-hello.yml`
+- `apps/seer-stone/src/index.ts`
+- `apps/seer-stone/package.json`
+- `charts/seer-stone/values.yaml`
+- `charts/seer-stone/templates/deployment.yaml`
+- `charts/seer-stone/templates/tunnel-deployment.yaml`
+- `charts/seer-stone/templates/service.yaml`
+- `charts/seer-stone/ssm-parameter-keys.yaml`
+- `.github/workflows/deploy-seer-stone.yml`

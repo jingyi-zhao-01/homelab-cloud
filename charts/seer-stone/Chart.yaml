@@ -1,5 +1,5 @@
 apiVersion: v2
-name: chatgpt-mcp-hello
+name: seer-stone
 description: Minimal remote MCP hello-world service for ChatGPT discovery tests
 type: application
 version: 0.1.0

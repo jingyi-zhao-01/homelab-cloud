@@ -3,7 +3,7 @@ import test from "node:test";
 
 import type { AuthorizationParams } from "@modelcontextprotocol/sdk/server/auth/provider.js";
 
-import { InMemoryOAuthProvider } from "./in-memory-oauth-provider.js";
+import { InMemoryOAuthProvider } from "../auth/in-memory-oauth-provider.js";
 
 test("InMemoryOAuthProvider completes auth code flow and verifies token", async () => {
   const provider = new InMemoryOAuthProvider();
@@ -17,7 +17,7 @@ test("InMemoryOAuthProvider completes auth code flow and verifies token", async 
     codeChallenge: "challenge-123",
     state: "state-abc",
     scopes: ["mcp:tools"],
-    resource: new URL("https://mcp-hello.example.com/mcp")
+    resource: new URL("https://seer-stone.example.com/mcp")
   } as AuthorizationParams;
 
   let redirectUrl = "";
@@ -38,5 +38,5 @@ test("InMemoryOAuthProvider completes auth code flow and verifies token", async 
 
   const authInfo = await provider.verifyAccessToken(tokens.access_token);
   assert.equal(authInfo.clientId, client.client_id);
-  assert.equal(authInfo.resource?.href, "https://mcp-hello.example.com/mcp");
+  assert.equal(authInfo.resource?.href, "https://seer-stone.example.com/mcp");
 });

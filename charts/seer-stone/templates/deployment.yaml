@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "chatgpt-mcp-hello.fullname" . }}
-  namespace: {{ include "chatgpt-mcp-hello.namespace" . }}
+  name: {{ include "seer-stone.fullname" . }}
+  namespace: {{ include "seer-stone.namespace" . }}
   labels:
-    {{- include "chatgpt-mcp-hello.labels" . | nindent 4 }}
+    {{- include "seer-stone.labels" . | nindent 4 }}
     app.kubernetes.io/component: app
 spec:
   replicas: {{ .Values.app.replicaCount }}
   selector:
     matchLabels:
-      {{- include "chatgpt-mcp-hello.selectorLabels" . | nindent 6 }}
+      {{- include "seer-stone.selectorLabels" . | nindent 6 }}
       app.kubernetes.io/component: app
   template:
     metadata:
       labels:
-        {{- include "chatgpt-mcp-hello.selectorLabels" . | nindent 8 }}
+        {{- include "seer-stone.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: app
     spec:
       {{- with .Values.imagePullSecrets }}
@@ -41,7 +41,7 @@ spec:
             {{- end }}
           envFrom:
             - secretRef:
-                name: {{ include "chatgpt-mcp-hello.secretName" . }}
+                name: {{ include "seer-stone.secretName" . }}
           livenessProbe:
             httpGet:
               path: /healthz

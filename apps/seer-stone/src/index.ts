@@ -43,7 +43,7 @@ function getShortText(value: string, limit = 220): string {
 async function createMcpServer(): Promise<McpServer> {
   const server = new McpServer(
     {
-      name: "chatgpt-mcp-hello",
+      name: "seer-stone",
       version: "0.2.0"
     },
     {
@@ -345,7 +345,7 @@ app.use(
   createMcpOAuthRouter(provider, {
     issuerUrl,
     resourceServerUrl: mcpServerUrl,
-    resourceName: "ChatGPT MCP Hello"
+    resourceName: "Seer Stone"
   })
 );
 
@@ -396,7 +396,7 @@ for (const method of ["get", "delete"] as const) {
 }
 
 app.listen(port, bindHost, () => {
-  console.log(`chatgpt-mcp-hello listening on http://${bindHost}:${port}`);
+  console.log(`seer-stone listening on http://${bindHost}:${port}`);
   console.log(`OAuth issuer: ${issuerUrl.href}`);
   console.log(`MCP resource: ${mcpServerUrl.href}`);
   if (!zhihuApiKey) {

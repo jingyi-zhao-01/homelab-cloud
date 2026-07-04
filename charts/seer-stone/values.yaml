@@ -4,7 +4,7 @@ imagePullSecrets:
   - name: ghcr-pull-secret
 
 image:
-  repository: ghcr.io/jingyi-zhao-01/chatgpt-mcp-hello
+  repository: ghcr.io/jingyi-zhao-01/seer-stone
   tag: latest
   pullPolicy: Always
 
@@ -26,7 +26,7 @@ app:
   env:
     HOST: "0.0.0.0"
     PORT: "8080"
-    PUBLIC_BASE_URL: "https://mcp-hello.jzhao62.com"
+    PUBLIC_BASE_URL: "https://seer-stone.jzhao62.com"
     ARCH_MCP_ENABLED: "true"
 
 tunnel:
@@ -38,7 +38,7 @@ tunnel:
   replicaCount: 1
   nodeSelector:
     node-purpose: worker
-  hostname: mcp-hello.jzhao62.com
+  hostname: seer-stone.jzhao62.com
   resources:
     requests:
       cpu: "50m"
@@ -50,11 +50,11 @@ tunnel:
 externalSecrets:
   enabled: true
   refreshInterval: 1h
-  targetSecretName: chatgpt-mcp-hello-secrets
+  targetSecretName: seer-stone-secrets
   parameterMapFile: ssm-parameter-keys.yaml
   store:
     kind: ClusterSecretStore
-    name: chatgpt-mcp-hello-aws-ssm
+    name: seer-stone-aws-ssm
     create: true
     region: us-west-1
     authSecret:

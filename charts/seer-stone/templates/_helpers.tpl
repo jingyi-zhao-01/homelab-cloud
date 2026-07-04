@@ -1,8 +1,8 @@
-{{- define "chatgpt-mcp-hello.name" -}}
+{{- define "seer-stone.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
-{{- define "chatgpt-mcp-hello.fullname" -}}
+{{- define "seer-stone.fullname" -}}
 {{- if .Values.fullnameOverride }}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
 {{- else }}
@@ -15,25 +15,25 @@
 {{- end }}
 {{- end }}
 
-{{- define "chatgpt-mcp-hello.chart" -}}
+{{- define "seer-stone.chart" -}}
 {{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
-{{- define "chatgpt-mcp-hello.labels" -}}
-helm.sh/chart: {{ include "chatgpt-mcp-hello.chart" . }}
-{{ include "chatgpt-mcp-hello.selectorLabels" . }}
+{{- define "seer-stone.labels" -}}
+helm.sh/chart: {{ include "seer-stone.chart" . }}
+{{ include "seer-stone.selectorLabels" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 
-{{- define "chatgpt-mcp-hello.selectorLabels" -}}
-app.kubernetes.io/name: {{ include "chatgpt-mcp-hello.name" . }}
+{{- define "seer-stone.selectorLabels" -}}
+app.kubernetes.io/name: {{ include "seer-stone.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
-{{- define "chatgpt-mcp-hello.namespace" -}}
+{{- define "seer-stone.namespace" -}}
 {{- if .Values.namespaceOverride }}
 {{- .Values.namespaceOverride }}
 {{- else }}
@@ -41,18 +41,18 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 {{- end }}
 
-{{- define "chatgpt-mcp-hello.secretName" -}}
+{{- define "seer-stone.secretName" -}}
 {{- if .Values.externalSecrets.enabled }}
 {{- .Values.externalSecrets.targetSecretName }}
 {{- end }}
 {{- end }}
 
-{{- define "chatgpt-mcp-hello.ssmParameters" -}}
+{{- define "seer-stone.ssmParameters" -}}
 {{- $common := include "ssm-common.ssmParameters" . | fromYaml }}
 {{- $path := .Values.externalSecrets.parameterMapFile | default "ssm-parameter-keys.yaml" -}}
 {{- $raw := .Files.Get $path -}}
 {{- if not $raw -}}
-{{- fail (printf "chatgpt-mcp-hello external secret map file not found: %s" $path) -}}
+{{- fail (printf "seer-stone external secret map file not found: %s" $path) -}}
 {{- end -}}
 {{- $local := $raw | fromYaml }}
 {{- $merged := merge $common $local -}}

@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { z } from "zod";
 
-import { localMcpSchema, remoteJsonMcpSchema, resolveMcpInputSchema } from "./mcp-schema.js";
+import { localMcpSchema, remoteJsonMcpSchema, resolveMcpInputSchema } from "../mcp-schema.js";
 
 test("resolveMcpInputSchema keeps local schema objects intact", () => {
   const shape = {
