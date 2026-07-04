@@ -72,6 +72,26 @@ const DEFAULT_SCOPE = ["mcp:tools"];
 const DEFAULT_USER_ID = "seer-stone-personal-user";
 const DEFAULT_TTL_SEC = 30 * 24 * 60 * 60; // 30 days
 
+export function buildRegisteredClient(
+  client: Omit<OAuthClientInformationFull, "client_id" | "client_id_issued_at">,
+  now: number,
+  clientId = randomUUID(),
+) {
+  const usesClientSecret = client.token_endpoint_auth_method !== "none";
+
+  return {
+    ...client,
+    client_id: clientId,
+    client_id_issued_at: now,
+    ...(usesClientSecret
+      ? {
+          client_secret: randomBytes(24).toString("hex"),
+          client_secret_expires_at: now + DEFAULT_TTL_SEC,
+        }
+      : {}),
+  } satisfies OAuthClientInformationFull;
+}
+
 class RedisJsonStore {
   #client: RedisClientType;
   #init: Promise<void>;
@@ -138,18 +158,9 @@ class SeerStoneClientsStore implements OAuthRegisteredClientsStore {
 
   async registerClient(client: Omit<OAuthClientInformationFull, "client_id" | "client_id_issued_at">) {
     const now = Math.floor(Date.now() / 1000);
-    const client_id = randomUUID();
-    const client_secret = randomBytes(24).toString("hex");
+    const normalized = buildRegisteredClient(client, now);
 
-    const normalized: OAuthClientInformationFull = {
-      ...client,
-      client_id,
-      client_secret,
-      client_id_issued_at: now,
-      client_secret_expires_at: now + DEFAULT_TTL_SEC,
-    };
-
-    await this.#store.set(`${CLIENT_PREFIX}:${client_id}`, normalized, DEFAULT_TTL_SEC);
+    await this.#store.set(`${CLIENT_PREFIX}:${normalized.client_id}`, normalized, DEFAULT_TTL_SEC);
     return normalized;
   }
 
