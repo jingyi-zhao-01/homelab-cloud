@@ -9,7 +9,7 @@ This app is the public MCP entrypoint for the homelab setup.
 Today it serves three roles:
 
 - exposes a Streamable HTTP MCP endpoint at `/mcp`
-- validates a stable bearer token for ChatGPT-compatible remote MCP access
+- validates auth on each request (stable bearer token, or OAuth + refresh flow)
 - aggregates local tools plus proxied upstream MCP tools
 
 Current tool sources:
@@ -49,7 +49,14 @@ Main environment variables:
 - `PUBLIC_BASE_URL`: public HTTPS base URL for MCP endpoint and logs
 - `HOST`: bind host, usually `0.0.0.0`
 - `PORT`: app port, usually `8080`
-- `SEER_STONE_BEARER_TOKEN`: stable bearer token (from AWS SSM, injected as env) used by MCP auth middleware
+- `SEER_STONE_AUTH_MODE`: `bearer` (local default) or `oauth` (deployment chart default)
+- `SEER_STONE_BEARER_TOKEN`: stable bearer token used by MCP auth middleware (required when `bearer` mode)
+- `REDIS_URL`: Redis connection URL used in OAuth mode (required when `oauth` mode)
+- `SEER_STONE_OAUTH_ACCESS_TOKEN_TTL_SECONDS`: optional access token TTL in seconds (default `86400`)
+- `SEER_STONE_OAUTH_REFRESH_TOKEN_TTL_SECONDS`: optional refresh token TTL in seconds (default `604800`)
+- `SEER_STONE_OAUTH_CODE_TTL_SECONDS`: optional auth code TTL in seconds (default `300`)
+- `SEER_STONE_OAUTH_STATIC_CLIENT_ID`: optional static OAuth client id for local/dev registration
+- `SEER_STONE_OAUTH_STATIC_CLIENT_SECRET`: optional static OAuth client secret for local/dev registration
 - `ARCH_MCP_ENABLED`: defaults to enabled; set to `false` to disable the bridge
 - `ARCH_MCP_COMMAND`: child-process command for upstream arch-mcp
 - `ZHIHU_API_KEY`: enables Zhihu tools when set
@@ -83,10 +90,10 @@ Run tests:
 npm test
 ```
 
-Run locally:
+Run locally (local default is bearer):
 
 ```bash
-PUBLIC_BASE_URL=http://localhost:8080 npm run dev
+PUBLIC_BASE_URL=http://localhost:8080 SEER_STONE_AUTH_MODE=bearer SEER_STONE_BEARER_TOKEN=change-me npm run dev
 ```
 
 If you want the Arch bridge locally, make sure `arch-ops-server` is on `PATH`,
@@ -96,6 +103,12 @@ Example:
 
 ```bash
 ARCH_MCP_COMMAND=/path/to/arch-ops-server PUBLIC_BASE_URL=http://localhost:8080 npm run dev
+```
+
+For OAuth mode (recommended for long-lived ChatGPT access), add Redis:
+
+```bash
+PUBLIC_BASE_URL=http://localhost:8080 SEER_STONE_AUTH_MODE=oauth REDIS_URL=redis://localhost:6379 npm run dev
 ```
 
 ## Deployment Notes

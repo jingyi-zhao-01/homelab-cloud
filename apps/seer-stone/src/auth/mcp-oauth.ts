@@ -1,6 +1,10 @@
 import { requireBearerAuth } from "@modelcontextprotocol/sdk/server/auth/middleware/bearerAuth.js";
+import { getOAuthProtectedResourceMetadataUrl, mcpAuthRouter } from "@modelcontextprotocol/sdk/server/auth/router.js";
 import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
 import { createHash, timingSafeEqual } from "node:crypto";
+import { URL } from "node:url";
+import type { SeerStoneOauthConfig } from "../server-config.js";
+import { createRedisOAuthProvider } from "./redis-oauth-provider.js";
 
 type BearerVerifierOptions = {
   token: string;
@@ -35,4 +39,35 @@ export function createMcpOAuthMiddleware(token: string) {
     verifier: createMcpBearerVerifier({ token }),
     requiredScopes: []
   });
+}
+
+export function createMcpOAuthMetadataMiddleware(config: SeerStoneOauthConfig) {
+  const provider = createRedisOAuthProvider(config.redisUrl, {
+    accessTokenTtlSec: config.accessTokenTtlSec,
+    refreshTokenTtlSec: config.refreshTokenTtlSec,
+    authCodeTtlSec: config.authCodeTtlSec,
+    staticClientId: config.staticClientId,
+    staticClientSecret: config.staticClientSecret
+  });
+
+  const oauthMetadataServerUrl = new URL("/mcp", config.publicBaseUrl);
+  const oauthRouter = mcpAuthRouter({
+    provider,
+    issuerUrl: config.publicBaseUrl,
+    baseUrl: config.publicBaseUrl,
+    resourceServerUrl: oauthMetadataServerUrl,
+    scopesSupported: ["mcp:tools"],
+    resourceName: "seer-stone MCP",
+  });
+  const authMiddleware = requireBearerAuth({
+    verifier: provider,
+    requiredScopes: [],
+    resourceMetadataUrl: getOAuthProtectedResourceMetadataUrl(oauthMetadataServerUrl),
+  });
+
+  return {
+    provider,
+    oauth: oauthRouter,
+    requireBearer: authMiddleware,
+  };
 }

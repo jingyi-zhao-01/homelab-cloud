@@ -28,6 +28,10 @@ app:
     PORT: "8080"
     PUBLIC_BASE_URL: "https://seer-stone.jzhao62.com"
     ARCH_MCP_ENABLED: "true"
+    SEER_STONE_AUTH_MODE: "oauth"
+    SEER_STONE_OAUTH_ACCESS_TOKEN_TTL_SECONDS: "86400"
+    SEER_STONE_OAUTH_REFRESH_TOKEN_TTL_SECONDS: "604800"
+    SEER_STONE_OAUTH_CODE_TTL_SECONDS: "300"
 
 tunnel:
   enabled: true

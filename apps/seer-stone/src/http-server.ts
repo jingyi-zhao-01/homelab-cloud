@@ -2,7 +2,7 @@ import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import type { Express } from "express";
 
-import { createMcpOAuthMiddleware } from "./auth/mcp-oauth.js";
+import { createMcpOAuthMiddleware, createMcpOAuthMetadataMiddleware } from "./auth/mcp-oauth.js";
 import type { SeerStoneServerConfig } from "./server-config.js";
 import { createMcpServer } from "./mcp-server.js";
 
@@ -10,7 +10,12 @@ export function createSeerStoneHttpApp(config: SeerStoneServerConfig): Express {
   const app = createMcpExpressApp({ host: config.bindHost });
   app.set("trust proxy", true);
 
-  const authMiddleware = createMcpOAuthMiddleware(config.seerStoneBearerToken);
+  let authMiddleware = createMcpOAuthMiddleware(config.seerStoneBearerToken ?? "");
+  if (config.seerStoneAuthMode === "oauth" && config.seerStoneOauth) {
+    const oauthBundle = createMcpOAuthMetadataMiddleware(config.seerStoneOauth);
+    app.use(oauthBundle.oauth);
+    authMiddleware = oauthBundle.requireBearer;
+  }
 
   app.get("/healthz", (_req, res) => {
     res.status(200).json({ ok: true });
