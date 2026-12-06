@@ -17,7 +17,6 @@ Start from the smallest relevant area instead of scanning the whole repo.
 * `docs/`: platform-level documentation and operational runbooks.
 * `wiki/`: root entrypoint to the repo wiki content.
 * `application/flashsale/`: workload-owned app repo as a git submodule.
-* `application/strategy-tester/`: workload-owned app repo as a git submodule.
 
 ## Working Model
 
@@ -38,7 +37,6 @@ Use the closest source of truth for the task:
 * infrastructure provisioning: [docs/infrastructure.md](/home/jingyi/PycharmProjects/homelab-cloud/docs/infrastructure.md)
 * workflow and runtime operations: [docs/operations.md](/home/jingyi/PycharmProjects/homelab-cloud/docs/operations.md)
 * repo wiki and mirrored ADRs: [wiki/Home.md](/home/jingyi/PycharmProjects/homelab-cloud/wiki/Home.md)
-* strategy-tester platform notes: [docs/strategy-tester.md](/home/jingyi/PycharmProjects/homelab-cloud/docs/strategy-tester.md)
 * recruiter/resume evidence and story-bank content for MCP or resume tasks: [story-banks](/home/jingyi/jingyi-vault/story-banks)
 * flashsale workload internals: [application/flashsale/AGENT.md](/home/jingyi/PycharmProjects/homelab-cloud/application/flashsale/AGENT.md)
 * backend and infra-facing app code rules: [.codex/skills/home-cloud-rules/SKILL.md](/home/jingyi/PycharmProjects/homelab-cloud/.codex/skills/home-cloud-rules/SKILL.md)

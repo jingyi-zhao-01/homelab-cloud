@@ -9,11 +9,9 @@ This page collects the operational commands and workflow details that used to be
 | `application/flashsale/.github/workflows/flashsales-deploy-pre.yml` | Pushes or PRs in the standalone `flashsale` repo | Flashsales pre-deploy gates |
 | `flashsales-deploy.yml` | Pushes to `flashsale`, `.gitmodules`, or `charts/flashsales/**`, or manual dispatch | Flashsales deploy |
 | `flashsales-loadtest-manual.yml` | Manual `workflow_dispatch` | App-owned flashsales perf cadence |
-| `deploy-strategy-tester.yml` | Pushes to `strategy-tester/**` or `charts/strategy-tester/**` | Strategy tester |
 | `deploy-leetcode-intelligence.yml` | Pushes to `charts/leetcode-intelligence/**` | LeetCode intelligence |
 | `terraform-flashsale-resources.yml` | Manual or push to `terraform/flashsale/**` | Flashsales namespace resources: Neon, Upstash, Grafana, and SSM |
 | `terraform-leetcode-intelligence-resources.yml` | Manual or push to `terraform/leetcode-intelligence/**` | LeetCode intelligence namespace resources |
-| `terraform-strategy-tester-resources.yml` | Manual or push to `terraform/strategy-tester/**` | Strategy tester namespace resources |
 | `terraform-seer-stone-resources.yml` | Manual or push to `terraform/seer-stone/**` | Seer Stone namespace resources (Upstash Redis + SSM runtime secrets) |
 | `terraform-k3s-spot-network.yml` | Manual | Low-cost VPC and public subnets for the spot worker |
 | `terraform-k3s-spot-node.yml` | Manual | One self-healing AWS spot k3s worker |
@@ -195,7 +193,6 @@ Local state is not a supported operating mode. Use the GitHub workflows or pass 
 - [Infrastructure](infrastructure.md)
 - [Flashsales workload](../application/flashsale/docs/flashsales.md)
 - [Flashsale Grafana dashboards](../terraform/flashsale-grafana-dashboards/README.md)
-- [Strategy tester workload](strategy-tester.md)
 - [LeetCode intelligence workload](leetcode-intelligence.md)
 
 Back to [README](../README.md).

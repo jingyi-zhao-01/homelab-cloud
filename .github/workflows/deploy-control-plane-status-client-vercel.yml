@@ -15,7 +15,6 @@ on:
   workflow_run:
     workflows:
       - Flashsales Deploy
-      - Deploy Strategy Tester to strategy-tester Namespace
       - Deploy LeetCode Intelligence to leetcode-intelligence Namespace
     types:
       - completed

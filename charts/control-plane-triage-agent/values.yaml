@@ -64,7 +64,6 @@ env:
   WATCH_TARGETS_JSON: >-
     [
       {"repository":"jingyi-zhao-01/homelab-cloud","namespace":"flashsale","branch":"main"},
-      {"repository":"jingyi-zhao-01/homelab-cloud","namespace":"strategy-tester","branch":"main"},
       {"repository":"jingyi-zhao-01/homelab-cloud","namespace":"leetcode-intelligence","branch":"main"}
     ]
 

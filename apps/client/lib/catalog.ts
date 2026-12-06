@@ -136,29 +136,4 @@ export const workloadCatalog: WorkloadDefinition[] = [
       },
     ],
   },
-  {
-    id: "strategy-tester",
-    name: "Strategy Tester",
-    namespace: "strategy-tester",
-    description:
-      "Scheduled ingestion workload where status is defined by CronJob readiness and the last observed execution result.",
-    services: [
-      {
-        id: "option-ingestor",
-        name: "Option Ingestor",
-        kind: "cronjob",
-        cronJobName: "strategy-tester-option-ingestor",
-        description: "Option contract metadata ingestion from Polygon.",
-        enabledByDefault: true,
-      },
-      {
-        id: "snapshot-ingestor",
-        name: "Snapshot Ingestor",
-        kind: "cronjob",
-        cronJobName: "strategy-tester-snapshot-ingestor",
-        description: "Snapshot ingestion for option market data and portfolio state.",
-        enabledByDefault: true,
-      },
-    ],
-  },
 ];

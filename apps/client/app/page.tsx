@@ -114,7 +114,7 @@ export default async function Page() {
           <div className="panel metric">
             <span className="metric-label">Workloads</span>
             <strong>{snapshot.workloads.length}</strong>
-            <span>Flashsales, LeetCode Intelligence, and Strategy Tester</span>
+            <span>Flashsales and LeetCode Intelligence</span>
           </div>
           <div className="panel metric">
             <span className="metric-label">Services active</span>
