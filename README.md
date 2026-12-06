@@ -46,7 +46,7 @@ The repo is intentionally a personal lab, but the interesting part is that new s
 | Elastic worker capacity | Terraform provisions the AWS VPC, launch template, and Spot Auto Scaling Group used to attach low-cost k3s worker capacity. |
 | Cloud resource provisioning | Workload-specific Terraform stacks provision backing resources such as Neon, Upstash Redis, Kafka, Grafana dashboards, and per-service AWS SSM parameters. |
 | Managed secret handoff | AWS SSM Parameter Store is the handoff point between Terraform and Kubernetes; External Secrets materializes only the runtime values each namespace needs. |
-| Observability as code | Terraform provisions Grafana folders and dashboards for flashsale, strategy-tester, and cluster monitoring instead of treating dashboards as manual UI state. |
+| Observability as code | Terraform provisions Grafana folders and dashboards for flashsale and cluster monitoring instead of treating dashboards as manual UI state. |
 
 ## Security And Network Overview
 
@@ -88,7 +88,6 @@ The platform currently runs a mix of application workloads, public/private contr
 | Project | Runtime shape | Onboarding surface | What it proves |
 |---|---|---|---|
 | `flashsales` | k3s namespace with user, product, order, order-worker, and optional database proxy services | [`charts/flashsales`](charts/flashsales), [`terraform/flashsale`](terraform/flashsale), [deploy workflow](.github/workflows/flashsales-deploy.yml), [manual perf workflow](.github/workflows/flashsales-loadtest-manual.yml) | Experimental load-test playground only. It exists to exercise service onboarding, autoscaling, async terminalization, Redis admission control, Kafka terminalization, and Grafana-backed runtime analysis, not to serve a real business use case. |
-| `strategy-tester` | k3s scheduled ingestion workload driven by CronJobs | [`charts/strategy-tester`](charts/strategy-tester), [`terraform/strategy-tester`](terraform/strategy-tester), [deploy workflow](.github/workflows/deploy-strategy-tester.yml) | Options-data ingestion can reuse the same deploy, External Secrets, worker placement, and dashboard provisioning path as larger services. |
 | `leetcode-intelligence` | k3s intelligence API and background workers, plus Vercel client deployment | [`charts/leetcode-intelligence`](charts/leetcode-intelligence), [`terraform/leetcode-intelligence`](terraform/leetcode-intelligence), [service deploy workflow](.github/workflows/deploy-leetcode-intelligence.yml), [client deploy workflow](.github/workflows/deploy-leetcode-intelligence-client-vercel.yml) | A stateful personal AI workflow can split core services onto the private cluster while keeping the client on Vercel with SSM-synced runtime config. |
 | `seer-stone` | public remote MCP service exposed through Cloudflare Tunnel | [`apps/seer-stone`](apps/seer-stone), [`charts/seer-stone`](charts/seer-stone), [deploy workflow](.github/workflows/deploy-seer-stone.yml), [infra workflow](.github/workflows/terraform-seer-stone-resources.yml) | Selected in-cluster MCP tools can be exposed through public HTTPS without opening the k3s control plane or worker nodes directly. |
 | `control-plane-triage-agent` | long-running k3s control-plane agent for GitHub Actions failure diagnosis | [`apps/control-plane-triage-agent`](apps/control-plane-triage-agent), [`charts/control-plane-triage-agent`](charts/control-plane-triage-agent), [`terraform/control-plane-triage-agent`](terraform/control-plane-triage-agent), [deploy workflow](.github/workflows/deploy-control-plane-triage-agent.yml) | Failed workflows can feed logs, Kubernetes diagnostics, service health, OpenHands analysis, and Discord summaries back into the operator loop. |
@@ -141,7 +140,6 @@ For `flashsales`, the current aggregate stack is:
 | [Flashsales Terraform](terraform/flashsale) | Neon, Redis, Kafka, Grafana, and SSM provisioning for flashsales |
 | [Flashsales deploy](.github/workflows/flashsales-deploy.yml) | Platform-side deploy executor for the shared k3s runtime |
 | [Flashsales perf test](.github/workflows/flashsales-loadtest-manual.yml) | Manual platform-side executor for the app-owned flashsale perf cadence |
-| [Strategy tester workload](docs/strategy-tester.md) | Scheduled ingestion app, cron jobs, and secret wiring |
 | [LeetCode intelligence chart](charts/leetcode-intelligence) | Continuous intelligence API, background workers, and optional submission service |
 | [Remote MCP service](apps/seer-stone) | Public MCP endpoint, stable bearer auth, and Cloudflare Tunnel wiring |
 | [Control-plane triage agent](apps/control-plane-triage-agent) | GitHub Actions failure watcher with Kubernetes diagnostics and Discord summaries |

@@ -38,7 +38,6 @@ Each onboarded workload follows the same rough contract:
 | Project | Runtime shape | What it proves |
 |---|---|---|
 | `flashsales` | k3s namespace with user, product, order, order-worker, and optional database proxy services | Experimental load-test playground for onboarding, autoscaling, async terminalization, Redis admission control, Kafka terminalization, and Grafana-backed runtime analysis. It is not intended to serve a real business use case. |
-| `strategy-tester` | Scheduled ingestion workload driven by CronJobs | Options-data ingestion can reuse the same deploy, External Secrets, worker placement, and dashboard provisioning path as larger services. |
 | `leetcode-intelligence` | k3s intelligence API and background workers, plus Vercel client deployment | A stateful personal AI workflow can keep core services on the private cluster while exposing the client through Vercel. |
 | `seer-stone` | Public remote MCP service exposed through Cloudflare Tunnel | Selected in-cluster MCP tools can be reached through public HTTPS without opening the k3s control plane or worker nodes directly. |
 | `control-plane-triage-agent` | Long-running k3s control-plane agent | Failed workflows can feed logs, Kubernetes diagnostics, OpenHands analysis, and Discord summaries back into the operator loop. |
@@ -68,7 +67,6 @@ Each onboarded workload follows the same rough contract:
 ## Related Pages
 
 - [Infrastructure](infrastructure.md)
-- [Strategy tester workload](strategy-tester.md)
 - [Operations and tooling](operations.md)
 
 Back to [README](../README.md).

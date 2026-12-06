@@ -1,9 +1,0 @@
-# Shared SSM parameter definitions for strategy-tester.
-
-DATABASE_URL:
-  path: /strategy-tester/prod/DATABASE_URL
-  optional: false
-
-POLYGON_API_KEY:
-  path: /strategy-tester/prod/POLYGON_API_KEY
-  optional: false

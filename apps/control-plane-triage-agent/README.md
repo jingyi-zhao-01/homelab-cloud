@@ -60,11 +60,6 @@ Example:
   },
   {
     "repository": "jingyi-zhao-01/homelab-cloud",
-    "namespace": "strategy-tester",
-    "branch": "main"
-  },
-  {
-    "repository": "jingyi-zhao-01/homelab-cloud",
     "namespace": "leetcode-intelligence",
     "branch": "main"
   }
